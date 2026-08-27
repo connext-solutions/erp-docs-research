@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph FT["FORM TRIGGER - dynamic correction form"]
+        direction LR
+        A1["Pick date"] --> A2["Bound queries: attendance row of date, shift window, leave records, open requests"]
+        A2 --> A3["Form shows current in-out and shift bounds"]
+        A3 --> A4{"Live rules: within shift bounds, not on approved leave, no open same-day request"}
+        A4 -- "violated" --> A5["Blocked on form"]
+        A5 --> A1
+        A4 -- "pass" --> A6["Submit: server re-evaluates rules"]
+    end
+    A6 -- "run starts" --> B["QUERY: row, shift window, leave records, open requests"]
+    B --> C{"SWITCH: authoritative re-check"}
+    C -- "drifted" --> F1["END Fail"]
+    C -- "pass" --> E{"APPROVAL: manager"}
+    E -- "Rejected" --> G["NOTIFY"]
+    G --> G2["END: Rejected"]
+    E -- "Approved" --> H{"SWITCH: row exists?"}
+    H -- "yes" --> I["UPDATE row in-out"]
+    H -- "no" --> K["CREATE row"]
+    I --> L["NOTIFY"]
+    K --> L
+    L --> M["END: Approved"]

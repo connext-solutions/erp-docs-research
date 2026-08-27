@@ -1,0 +1,24 @@
+flowchart LR
+    subgraph FT["FORM TRIGGER - dynamic form at HRM Đơn từ"]
+        direction LR
+        A1["Open form: leave type options from bound query granted types + remaining"] --> A2["Pick date"]
+        A2 --> A3["Bound query re-runs: my shifts of that date"]
+        A3 --> A4["Shift checkboxes render, user picks shifts"]
+        A4 --> A5{"Live form rules: requested within remaining, notice days"}
+        A5 -- "violated" --> A6["Blocked on form with instant message"]
+        A6 --> A2
+        A5 -- "pass" --> A7["Submit: server re-evaluates same rules"]
+        A7 -- "rule fails on server" --> A6
+    end
+    A7 -- "pass, run starts" --> B["QUERY: balance, scheduled shifts, overlapping requests"]
+    B --> C{"SWITCH: authoritative re-check, data drift guard"}
+    C -- "any check drifted" --> F1["END Fail with reason"]
+    C -- "pass" --> D["UPDATE: reserve balance"]
+    D --> E{"APPROVAL: direct manager, ALL, SLA"}
+    E -- "Rejected" --> G["UPDATE: release reservation"]
+    G --> G2["NOTIFY submitter"]
+    G2 --> G3["END: Rejected"]
+    E -- "Approved" --> H["FOR-EACH selected shift: CREATE leave record"]
+    H --> I["UPDATE: consume reservation"]
+    I --> K["NOTIFY"]
+    K --> L["END: Approved"]

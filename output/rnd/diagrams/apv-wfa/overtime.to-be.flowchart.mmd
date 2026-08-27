@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph FT["FORM TRIGGER - dynamic OT form"]
+        direction LR
+        A1["Pick date"] --> A2["Bound queries: my shifts of date, OT total this month"]
+        A2 --> A3["Form shows shift windows and current OT usage"]
+        A3 --> A4{"Live rule: OT window must not overlap shift"}
+        A4 -- "violated" --> A5["Blocked on form"]
+        A5 --> A1
+        A4 -- "pass" --> A6["Submit: server re-evaluates rules"]
+    end
+    A6 -- "run starts" --> B["QUERY: shifts of date, monthly OT total"]
+    B --> C{"SWITCH"}
+    C -- "re-check drifted" --> F1["END Fail"]
+    C -- "over monthly cap, company-specific routing" --> D2["APPROVAL step 2: extra approver"]
+    C -- "else" --> E{"APPROVAL: manager"}
+    D2 --> E
+    E -- "Rejected" --> G["NOTIFY"]
+    G --> G2["END: Rejected"]
+    E -- "Approved" --> H["CREATE or UPDATE overtime record"]
+    H --> I["NOTIFY"]
+    I --> K["END: Approved"]

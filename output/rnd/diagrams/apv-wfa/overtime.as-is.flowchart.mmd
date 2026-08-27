@@ -1,0 +1,8 @@
+flowchart LR
+    A["Employee submits OT form: date, start, end"] --> B["fieldMapping resolves params, fallback by field type"]
+    B --> C{"validateOvertimeNotOverlapping vs work schedule"}
+    C -- "overlaps" --> D["BadRequestException"]
+    C -- "pass" --> E{"Approval chain + SLA"}
+    E -- "Approved" --> F["Action handler: upsert overtime record"]
+    E -- "Rejected" --> G["Notify submitter"]
+    F --> H["Notify result"]

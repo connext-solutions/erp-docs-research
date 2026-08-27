@@ -1,0 +1,8 @@
+flowchart LR
+    A["Employee submits correction form"] --> B["FE pre-check: leave conflict for date"]
+    B --> C{"BE checks: shift bounds, same-day conflict, conflict with leave"}
+    C -- "any check fails" --> D["BadRequestException"]
+    C -- "pass" --> E{"Approval chain"}
+    E -- "Approved" --> F["Action handler: update regular row or create new row"]
+    E -- "Rejected" --> G["Notify"]
+    F --> H["Notify result"]

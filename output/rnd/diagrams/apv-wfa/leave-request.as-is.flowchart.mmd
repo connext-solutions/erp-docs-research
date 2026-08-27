@@ -1,0 +1,13 @@
+flowchart LR
+    A["Employee opens Đơn từ screen"] --> B["FE pre-checks: balance, leave rules, shifts per date"]
+    B --> C["POST /approval/requests"]
+    C --> D{"BE hard-coded checks: has shifts? overlap? balance enough?"}
+    D -- "any check fails" --> E["BadRequestException with localized message"]
+    D -- "pass" --> F["Reserve leave days in ledger"]
+    F --> G["Create request, snapshot workflow, notify first approvers"]
+    G --> H{"Approval chain ALL/ANY + SLA"}
+    H -- "Rejected" --> I["Release reservation"]
+    I --> J["Notify submitter"]
+    H -- "Approved" --> K["Action handler: create leave record per shift"]
+    K --> L["Consume reservation"]
+    L --> M["Notify result"]
