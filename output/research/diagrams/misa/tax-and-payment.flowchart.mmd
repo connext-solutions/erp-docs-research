@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph luong["Tính lương"]
+        BL1["Bảng lương Kỳ 1<br/>đơn vị A (đã duyệt)"]
+        BL2["Bảng lương Kỳ 1<br/>đơn vị B (đã duyệt)"]
+    end
+
+    subgraph thue["Thuế TNCN"]
+        BT["Bảng thuế tháng<br/>(gom nhiều bảng lương,<br/>1 đơn vị áp dụng)"]
+        AMISTAX["AMIS Thuế TNCN<br/>(kê khai, quyết toán)"]
+    end
+
+    subgraph chitra["Chi trả"]
+        BCT["Bảng chi trả lương<br/>(1 bảng lương, 1 đợt 'Lần n',<br/>Tỉ lệ / Số tiền)"]
+        TT["Trạng thái<br/>'Chưa thanh toán' →<br/>'Đã thanh toán'"]
+        THCT["Bảng tổng hợp chi trả<br/>(theo cây đơn vị)"]
+        NH["Ngân hàng điện tử /<br/>tệp xuất khẩu"]
+        KT["Kế toán<br/>('Chuyển kế toán')"]
+    end
+
+    BL1 -->|"Sao chép từ bảng lương"| BT
+    BL2 -->|"Sao chép từ bảng lương"| BT
+    BT -->|"Chuyển sang AMIS Thuế TNCN"| AMISTAX
+    BT -.->|"Cập nhật vào bảng lương"| BL1
+    BT -.->|"Cập nhật vào bảng lương"| BL2
+
+    BL1 -->|"Thêm bảng chi trả<br/>chọn bảng lương"| BCT
+    BCT -->|"Thanh toán lương /<br/>Trả nợ lương"| TT
+    BCT -->|"Gửi duyệt bảng chi trả lương"| TT
+    BCT -->|"Xuất khẩu / Kết nối<br/>ngân hàng điện tử"| NH
+    BCT -->|"Tổng hợp chi trả"| THCT
+    THCT --> KT
+    TT -.->|"đổ ngược bảng lương:<br/>chưa quan sát được"| BL1

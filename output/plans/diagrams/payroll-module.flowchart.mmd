@@ -1,0 +1,19 @@
+flowchart LR
+  S0a["S0a Tiền đề ở tài liệu hiện có<br/>(mã PAY/SI/PIT, ST chuyển vào Lương,<br/>dòng công ca PM, chốt OT, cột ATT)"]
+  S0b["S0b Ba BRD<br/>PAY · SI · PIT"]
+  S1["S1 Thành phần lương<br/>+ Mẫu bảng lương"]
+  S2["S2 Bảng lương gộp văn phòng<br/>(Nháp → Đã tính)"]
+  S3["S3 Lương nghiệm thu<br/>nông trường / dự án"]
+  S4["S4 Phụ cấp · OT ·<br/>khoản cộng/trừ · tạm ứng"]
+  S5["S5 Duyệt · bất biến ·<br/>điều chỉnh kỳ trước"]
+  S6["S6 BHXH"]
+  S7["S7 Thuế TNCN<br/>→ thực nhận"]
+  S8["S8 Phiếu lương · xác nhận<br/>cấp dòng · xuất Excel"]
+  S0a --> S0b --> S1 --> S2
+  S2 --> S3
+  S2 --> S4
+  S2 --> S5
+  S4 --> S6 --> S7
+  S5 --> S8
+  S7 --> S8
+  S3 --> S8

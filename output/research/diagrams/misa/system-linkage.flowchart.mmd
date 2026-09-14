@@ -1,0 +1,42 @@
+flowchart LR
+  subgraph TL["Thiết lập (Thông số mặc định)"]
+    ST_LUONG["Mức lương: lương cơ sở,<br/>trần BHXH, tối thiểu"]
+    ST_THUE["Thuế TNCN: biểu luỹ tiến,<br/>thuế suất theo tính chất lao động"]
+    ST_BH["Bảo hiểm - Công đoàn:<br/>tỷ lệ, điều kiện tham gia,<br/>lương đóng BH"]
+    ST_PC["Chính sách phụ cấp / khấu trừ<br/>theo đơn vị x vị trí"]
+  end
+  HS["Hồ sơ nhân viên<br/>(đồng bộ từ Nhân sự)<br/>Lịch sử lương theo ngày hiệu lực,<br/>Lương đóng BH, thuế suất,<br/>người phụ thuộc, tài khoản"]
+  TP["Thành phần lương<br/>(biến: loại = nguồn dữ liệu,<br/>cờ thuế, định mức, công thức)"]
+  MAU["Mẫu bảng lương<br/>(đối tượng + cột + công thức ghi đè)"]
+  subgraph DL["Dữ liệu tính lương theo kỳ (khoá được)"]
+    CC["Bảng chấm công tổng hợp<br/>(từ AMIS Chấm công / tự thêm)"]
+    TNK["Thu nhập khác /<br/>Khấu trừ khác"]
+    SP["Sản phẩm / Doanh số / KPI"]
+    TU["Tạm ứng"]
+  end
+  BL["Bảng lương kỳ<br/>(ảnh chụp, Tham chiếu nguồn,<br/>Chưa khoá / Đã khoá)"]
+  XN["Phiếu lương:<br/>gửi, xác nhận, thắc mắc"]
+  DUYET["Gửi duyệt bảng lương"]
+  BT["Bảng thuế tháng<br/>(gom nhiều bảng lương)"]
+  KK["AMIS Thuế TNCN<br/>(kê khai, quyết toán)"]
+  CT["Bảng chi trả<br/>(lần n, tỉ lệ / số tiền,<br/>tiền mặt / chuyển khoản)"]
+  NH["Ngân hàng / Kế toán"]
+
+  ST_LUONG --> BL
+  ST_THUE --> HS
+  ST_BH --> HS
+  ST_PC --> HS
+  HS --> TP
+  TP --> MAU
+  MAU --> BL
+  CC --> BL
+  TNK --> BL
+  SP --> BL
+  TU --> BL
+  BL --> XN
+  BL --> DUYET
+  BL --> BT
+  BT -->|"Cập nhật vào bảng lương"| BL
+  BT --> KK
+  BL --> CT
+  CT --> NH

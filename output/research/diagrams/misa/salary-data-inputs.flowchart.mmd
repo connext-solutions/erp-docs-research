@@ -1,0 +1,45 @@
+flowchart LR
+  subgraph nguon[Nguồn dữ liệu]
+    amis_cc[AMIS Chấm công]
+    amis_dg[AMIS Đánh giá]
+    nhap_tay[Nhập tay từng dòng]
+    nhap_file[Nhập khẩu tệp xls/xlsx/ods]
+    tp_luong[Danh mục thành phần lương]
+  end
+
+  subgraph du_lieu[Dữ liệu tính lương — mỗi bảng một kỳ, một phạm vi đơn vị/vị trí/nhân viên]
+    cham_cong[Bảng chấm công tổng hợp]
+    thu_nhap[Bảng thu nhập khác — 1 khoản/bảng]
+    khau_tru[Bảng khấu trừ khác — 1 khoản/bảng]
+    doanh_so[Bảng tổng hợp doanh số]
+    kpi[Bảng tổng hợp KPI]
+    san_pham[Bảng tổng hợp sản lượng sản phẩm]
+  end
+
+  khoa{Trạng thái bảng: Chưa khóa / Đã khóa}
+  bang_luong[Bảng lương kỳ]
+
+  amis_cc -->|"Nguồn tạo = AMIS Chấm công"| cham_cong
+  nhap_tay -->|"Nguồn tạo = Tự thêm"| cham_cong
+  nhap_file --> cham_cong
+  nhap_tay --> thu_nhap
+  nhap_file --> thu_nhap
+  nhap_tay --> khau_tru
+  nhap_file --> khau_tru
+  nhap_tay --> doanh_so
+  nhap_file --> doanh_so
+  amis_dg -->|"Nguồn tạo = AMIS Đánh giá"| kpi
+  nhap_tay --> kpi
+  nhap_tay --> san_pham
+  nhap_file --> san_pham
+  tp_luong -.->|"chọn khoản cho bảng"| thu_nhap
+  tp_luong -.->|"chọn khoản cho bảng"| khau_tru
+
+  cham_cong --> khoa
+  thu_nhap --> khoa
+  khau_tru --> khoa
+  doanh_so --> khoa
+  kpi --> khoa
+  san_pham --> khoa
+  khoa -->|"bảng lương đọc số liệu theo kỳ và phạm vi"| bang_luong
+  khoa -.->|"Chức năng khác: Cập nhật / Tham chiếu (chưa quan sát cách khoá)"| cham_cong

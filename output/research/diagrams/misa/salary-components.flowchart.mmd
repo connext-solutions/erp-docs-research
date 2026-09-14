@@ -1,0 +1,45 @@
+flowchart LR
+  subgraph nguon["Nguồn dữ liệu"]
+    hoso["Hồ sơ nhân viên<br/>Lương cơ bản · Lương đóng BH<br/>Tỷ lệ hưởng lương · Tính chất lao động<br/>Số người phụ thuộc · Thuế suất"]
+    chamcong["Bảng chấm công tổng hợp<br/>Số công chuẩn · Công đi làm<br/>Nghỉ không lương · Giờ làm thêm theo khung"]
+    dulieu["Dữ liệu tính lương khác<br/>Doanh số · Sản phẩm · KPI<br/>Thu nhập khác · Khấu trừ khác · Tạm ứng"]
+    thongso["Thông số mặc định<br/>Tỷ lệ BHXH/BHYT/BHTN<br/>Giảm trừ gia cảnh · Biểu thuế"]
+  end
+
+  subgraph tp["Thành phần lương (danh mục 118 mã)"]
+    tp_tt["Loại Thông tin nhân viên<br/>LUONG_CO_BAN · TY_LE_HUONG_LUONG"]
+    tp_cc["Loại Chấm công<br/>SO_CONG_CHUAN · TONG_CONG_HUONG_LUONG..."]
+    tp_ds["Loại Doanh số · Sản phẩm · KPI"]
+    tp_luong["Loại Lương — công thức tự đặt<br/>LUONG_NGAY_CONG · PHU_CAP_* · THUONG_*"]
+    tp_bh["Loại Bảo hiểm · Thuế TNCN<br/>công thức mặc định của chương trình<br/>BHXH · BHYT · BHTN · THUE_TNCN"]
+    tp_tong["Thành phần tổng<br/>TONG_THU_NHAP · TONG_KHAU_TRU<br/>LUONG_KY_NAY · THUC_LINH"]
+  end
+
+  subgraph mau["Mẫu bảng lương"]
+    mau_dt["Đối tượng áp dụng<br/>Đơn vị · Vị trí · Nhân viên"]
+    mau_cot["Cột và nhóm cột<br/>Tên cột hiển thị · Công thức riêng<br/>Hiển thị / ẩn"]
+    mau_rg["Mẫu rút gọn cho cấp duyệt"]
+  end
+
+  bang["Bảng lương kỳ<br/>tính theo mẫu áp cho từng nhân viên"]
+  phieu["Phiếu lương<br/>chỉ cột đánh dấu hiển thị"]
+
+  hoso --> tp_tt
+  chamcong --> tp_cc
+  dulieu --> tp_ds
+  thongso --> tp_bh
+  hoso --> tp_bh
+  tp_tt --> tp_luong
+  tp_cc --> tp_luong
+  tp_ds --> tp_luong
+  tp_luong --> tp_tong
+  tp_bh --> tp_tong
+  tp_tt --> mau_cot
+  tp_cc --> mau_cot
+  tp_luong --> mau_cot
+  tp_bh --> mau_cot
+  tp_tong --> mau_cot
+  mau_dt --> bang
+  mau_cot --> bang
+  mau_cot --> mau_rg
+  bang --> phieu

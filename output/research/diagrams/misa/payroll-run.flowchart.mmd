@@ -1,0 +1,39 @@
+flowchart LR
+    subgraph nguon["Dữ liệu tính lương (theo tháng)"]
+        cc["Bảng chấm công tổng hợp"]
+        ds["Doanh số / KPI / Sản phẩm"]
+        tn["Thu nhập khác / Khấu trừ khác"]
+        tu["Bảng tạm ứng"]
+    end
+    hs["Hồ sơ nhân viên: lịch sử lương, người phụ thuộc, lương đóng BH"]
+    mau["Mẫu bảng lương: bộ cột + công thức"]
+
+    lap["Lập bảng lương: chọn kỳ, đơn vị, nạp nguồn"]
+    tinh["Tính và lưu ảnh chụp giá trị"]
+    chuakhoa["Chưa khóa: thêm người, nhập khẩu, sửa tay, cập nhật"]
+    sailech["Kiểm tra sai lệch: giá trị hiện tại vs chương trình tính"]
+    guiphieu["Gửi phiếu lương: ứng dụng / email / AMIS Chat"]
+    xacnhan["Nhân viên xác nhận hoặc thắc mắc"]
+    guiduyet["Gửi duyệt bảng lương"]
+    dakhoa["Đã khóa: chỉ đọc dữ liệu"]
+    thue["Tạo bảng thuế"]
+    tonghop["Tổng hợp lương theo đơn vị"]
+    chitra["Trả lương: bảng chi trả, có thể nhiều lần"]
+    tonghopky["Bảng lương tổng hợp: gộp các kỳ trong tháng"]
+
+    cc --> lap
+    ds --> lap
+    tn --> lap
+    tu --> lap
+    hs --> tinh
+    mau --> tinh
+    lap --> tinh --> chuakhoa
+    chuakhoa --> sailech --> chuakhoa
+    chuakhoa --> guiphieu --> xacnhan
+    chuakhoa --> guiduyet
+    xacnhan --> dakhoa
+    guiduyet --> dakhoa
+    dakhoa --> thue
+    dakhoa --> tonghop
+    dakhoa --> chitra
+    dakhoa -. "nhiều kỳ / tháng" .-> tonghopky --> thue

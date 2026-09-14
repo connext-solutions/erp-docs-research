@@ -1,0 +1,51 @@
+flowchart LR
+  subgraph NGOAI[Hệ thống bên ngoài]
+    AMISNS[AMIS Nhân sự]
+    AMISBHXH[AMIS BHXH]
+  end
+  subgraph THIETLAP[Thiết lập - Thông số mặc định]
+    MUCLUONG[Mức lương: lương cơ sở, trần BHXH BHYT, lương tối thiểu vùng, trần BHTN]
+    KYLUONG[Kỳ lương theo đơn vị]
+    THANGBANG[Thang bảng lương: bậc, hệ số, đơn giá tiền lương]
+    THUE[Thuế TNCN: thuế suất theo tính chất lao động, biểu lũy tiến, quy đổi NET]
+    BAOHIEM[Bảo hiểm - Công đoàn: điều kiện tham gia, lương đóng BH, tỷ lệ đóng]
+    CSPC[Chính sách phụ cấp theo vị trí]
+    CSKT[Chính sách khấu trừ theo vị trí]
+  end
+  subgraph TUYCHINH[Thiết lập - Tùy chỉnh]
+    LAMTRON[Làm tròn số và định dạng số]
+  end
+  THANHPHAN[Danh mục thành phần lương: cờ chịu thuế, công thức, giảm trừ gia cảnh]
+  subgraph HOSO[Nhân viên - Hồ sơ]
+    HSCHUNG[Thông tin chung]
+    HSLUONG[Lịch sử lương theo ngày hiệu lực]
+    HSBH[Bảo hiểm - Công đoàn của nhân viên]
+    HSTHUE[Thuế TNCN của nhân viên]
+    HSGIADINH[Thông tin gia đình - người phụ thuộc]
+  end
+  MAUBL[Mẫu bảng lương]
+  BANGLUONG[Bảng lương theo đơn vị và kỳ]
+  BANGTHUE[Bảng thuế và quyết toán thuế]
+  CHITRA[Bảng chi trả]
+  AMISNS -->|Lấy lại dữ liệu| HSCHUNG
+  AMISBHXH -->|lịch sử tham gia| HSBH
+  THANGBANG -->|Cập nhật hồ sơ: bậc, hệ số| HSLUONG
+  THUE -->|thuế suất mặc định| HSTHUE
+  BAOHIEM -->|tham gia, lương đóng BH, tỷ lệ| HSBH
+  CSPC -->|khoản phụ cấp theo vị trí| HSLUONG
+  CSKT -->|khoản khấu trừ theo vị trí| HSLUONG
+  CSPC -->|chọn khoản| THANHPHAN
+  CSKT -->|chọn khoản| THANHPHAN
+  MUCLUONG -->|trần đóng, đối chiếu tối thiểu| BANGLUONG
+  KYLUONG -->|số kỳ trong tháng| BANGLUONG
+  THUE -->|biểu lũy tiến, quy đổi NET| BANGTHUE
+  THANHPHAN --> MAUBL
+  HSLUONG --> BANGLUONG
+  HSBH --> BANGLUONG
+  HSTHUE --> BANGTHUE
+  HSGIADINH -->|số người phụ thuộc| THANHPHAN
+  MAUBL --> BANGLUONG
+  BANGLUONG --> BANGTHUE
+  BANGLUONG --> CHITRA
+  LAMTRON --> BANGLUONG
+  LAMTRON --> BANGTHUE
